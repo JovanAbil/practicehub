@@ -296,7 +296,7 @@ export const integralsABQuestions: Question[] = [
     id: "integrals-41",
     type: "free-response",
     question: "What is the rule equivalent limits for integrals? Use $\\int_{a}^{a} f(x) \\, dx$ as a reference.",
-    correctAnswer: "$\\int_{b}^{a} f(x) \\, dx = 0$",
+    correctAnswer: "$\\int_{a}^{a} f(x) \\, dx = 0$",
     explanation: "",
   },
   {
