@@ -389,7 +389,7 @@ export const integralsQuestions: Question[] = [
     id: "integrals-54",
     type: "free-response",
     question: "Using the power rule but for antiderivatives, what is the antiderivative of $f(x) = x^{n}$.",
-    correctAnswer: "$F(x) = {x^{n+1}}{n+1}$",
+    correctAnswer: "$F(x) = \\frac{x^{n+1}}{n+1}$",
     explanation: "",
   },
   {
