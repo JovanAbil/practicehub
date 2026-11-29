@@ -297,4 +297,53 @@ export const dynamicsQuestions: Question[] = [
     question: "A rope is used to lift a 50kg box with an upward acceleration of 2.3 m/s$^{2}$",
     parts: [{"label":"a","type":"free-response","question":"What is the tension in the rope?","correctAnswer":"605N"},{"label":"b","type":"free-response","question":"What would be the tension in the rope if the box descended slowly with a downward acceleration of 0.75 m/s$^{2}$","correctAnswer":"452.5N"}],
   },
+  {
+    id: "dynamics-48",
+    type: "free-response",
+    question: "What equation should you use for pulley problems that accelerate downward?",
+    correctAnswer: "$-m_{\\text{block that moves down}a_{y}} = T\\text{(tension)}-m_{\\text{block that moves down}g}$",
+  },
+  {
+    id: "dynamics-49",
+    type: "free-response",
+    question: "What equation should you use for pulley problems that accelerate upward?",
+    correctAnswer: "$m_{\\text{block that moves down}a_{y}} = T\\text{(tension)}-m_{\\text{block that moves down}g}$",
+  },
+  {
+    id: "dynamics-50",
+    type: "free-response",
+    question: "What is the equation that lets us calculate acceleration of tension problems?",
+    correctAnswer: "$a = \\frac{m_{2}g}{m_{1}+m_{2}}$",
+  },
+  {
+    id: "dynamics-51",
+    type: "free-response",
+    question: "In pulley problems, why is the acceleration the same from each side of the rope?",
+    correctAnswer: "Because they will either ascend or descend at the same rate",
+  },
+  {
+    id: "dynamics-52",
+    type: "free-response",
+    question: "In pulley problems, is the tension force on the rope the same?",
+    correctAnswer: "Yes",
+  },
+  {
+    id: "dynamics-53",
+    type: "parts",
+    question: "Answer the following questions.",
+    parts: [{"label":"a","type":"free-response","question":"What is the only force acting on the horizontal direction of the pulley if it is on a flat surface assuming no friction?","correctAnswer":"Tension"},{"label":"b","type":"free-response","question":"What is the only force that matters when calculating box 1’s force and why?","correctAnswer":"Tension because the normal force and gravity cancel each other out"},{"label":"c","type":"free-response","question":"What are the forces that matter for the box (2) that is being held vertically in the pulley?","correctAnswer":"Tension and gravity"}],
+  },
+  {
+    id: "dynamics-54",
+    type: "free-response",
+    question: "A 10 kg mass is placed on a 30 degree incline relative to the horizontal and attached to a 15 kg mass with a string. Assume the kinetic coefficient of friction is $\\mu = 0.3$. Find the acceleration of the system.",
+    correctAnswer: "2.9 m/s$^{2}$\n",
+    explanation: "1. First find the components of $mg$, which is $mg\\cos(30)$ for the normal force and $mg\\sin(30)$ for the force dragging the box down the incline\n2. The problem assumes the box is going to move and 15kg is bigger than 10kg so its going to get pulled up the slope so kinetic force is going to oppose and force dragging the box is going to oppose so they negative\n3. So we can find acceleration using the formula $\\frac{\\sum (\\text{Forces})}{\\text{total mass}}$, which is going to be: -kinetic force of box 1-force dragging the box 1 down + m*g of box 2\n",
+  },
+  {
+    id: "dynamics-55",
+    type: "free-response",
+    question: "What is the check to see if the box on the incline plane will move and in what direction?",
+    correctAnswer: "Do $m_{\\text{box on incline plane}}g\\sin(\\theta) - m_{\\text{box on pulley}}g$, if that number’s magnitude is greater than the static frictional force, then it will move and the sign tells us where the kinetic force is applied, negative means kinetic down so box moves up, positive means kinetic up so box moves down.",
+  },
 ];
