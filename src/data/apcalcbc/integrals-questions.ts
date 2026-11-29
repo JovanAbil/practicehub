@@ -847,7 +847,7 @@ export const integralsQuestions: Question[] = [
   {
     id: "integrals-121",
     type: "free-response",
-    question: "What is the $\\int \\sec dx$?",
+    question: "What is the $\\int \\sec x dx$?",
     correctAnswer: "$\\ln |\\sec x + \\tan x|$",
   },
   {
