@@ -475,6 +475,141 @@ export const referenceSheets: Record<string, ReferenceSheet[]> = {
       ],
     },
   ],
+  ml: [
+    {
+      id: 'ml-equations',
+      title: 'Equations',
+      kind: 'formulas',
+      tabs: [
+        {
+          label: 'ML Basics',
+          formulas: [
+            { name: 'Training example', formula: '$(x^{(i)}, y^{(i)})$', note: 'Supervised data are labeled pairs' },
+            { name: 'number of training examples', formula: '$m$' },
+            { name: 'number of features', formula: '$n$' },
+            { name: 'learning rate', formula: '$\\alpha$' },
+            { name: 'regularization strength', formula: '$\\lambda \\geq 0$' },
+            { name: 'Regression output', formula: '$y \\in \\mathbb{R}$' },
+            { name: 'Binary classification output', formula: '$y \\in \\{0, 1\\}$' },
+            { name: 'Multiclass classification output', formula: '$y \\in \\{1, 2, \\ldots, K\\},\\ K > 2$', note: 'Unordered classes' },
+            { name: 'Ordinal classification output', formula: '$y \\in \\{\\text{Low}, \\text{Med}, \\text{High}\\}$', note: 'Ordered classes' },
+          ],
+        },
+        {
+          label: 'Linear Regression',
+          formulas: [
+            { name: 'Hypothesis (no intercept)', formula: '$h_\\theta(x) = \\theta x$' },
+            { name: 'Hypothesis (with intercept)', formula: '$h_{\\theta,b}(x) = \\theta x + b$' },
+            {
+              name: 'Multiple linear regression',
+              formula: '$h_\\theta(x) = \\theta_0 + \\theta_1 x_1 + \\cdots + \\theta_n x_n = \\theta^T x$',
+              note: '$x_0 = 1$ and $\\theta_0 = b$',
+            },
+            {
+              name: 'Mean squared error cost',
+              formula: '$J(\\theta) = \\frac{1}{2m}\\sum_{i=1}^{m}\\left(h_\\theta(x^{(i)}) - y^{(i)}\\right)^2$',
+            },
+            {
+              name: 'Mean squared error cost (with intercept)',
+              formula: '$J(\\theta, b) = \\frac{1}{2m}\\sum_{i=1}^{m}\\left(\\theta x^{(i)} + b - y^{(i)}\\right)^2$',
+            },
+            { name: 'Residual (error)', formula: '$e^{(i)} = h_\\theta(x^{(i)}) - y^{(i)}$' },
+          ],
+        },
+        {
+          label: 'Gradient Descent',
+          formulas: [
+            {
+              name: 'Update rule (single parameter)',
+              formula: '$\\theta_{new} = \\theta_{old} - \\alpha\\frac{dJ}{d\\theta}$',
+            },
+            {
+              name: 'Update rule (all parameters)',
+              formula: '$\\theta_j := \\theta_j - \\alpha\\frac{\\partial J(\\theta)}{\\partial \\theta_j}$',
+              note: 'Update all $\\theta_j$ simultaneously, using the old values',
+            },
+            { name: 'Learning rate too small', formula: 'Converges very slowly' },
+            { name: 'Learning rate too large', formula: 'Overshoots; cost can oscillate and diverge' },
+          ],
+        },
+        {
+          label: 'Regularization',
+          formulas: [
+            { name: 'Regularized objective', formula: '$J_{reg}(\\theta) = J(\\theta) + \\lambda R(\\theta)$' },
+            { name: 'L1 (Lasso) penalty', formula: '$R_1(\\theta) = \\lambda\\sum_{j=1}^{n}|\\theta_j|$' },
+            { name: 'L2 (Ridge) penalty', formula: '$R_2(\\theta) = \\lambda\\sum_{j=1}^{n}\\theta_j^2$' },
+            { name: 'Total regularized cost', formula: '$J_{L1} = J + R_1, \\quad J_{L2} = J + R_2$' },
+            { name: 'When $\\lambda = 0$', formula: '$J_{reg} = J$', note: 'Reduces to the unregularized cost' },
+            { name: 'Intercept', formula: '$\\theta_0\\ (\\text{or } b)$ is not regularized' },
+          ],
+        },
+        {
+          label: 'Logistic Regression',
+          formulas: [
+            { name: 'Odds', formula: '$\\text{odds} = \\frac{p}{1 - p}$', note: 'Ranges from $0$ to $\\infty$' },
+            { name: 'Logit (log-odds)', formula: '$\\ln\\left(\\frac{p}{1 - p}\\right) = \\theta^T x$', note: 'Ranges over $(-\\infty, \\infty)$' },
+            { name: 'Sigmoid function', formula: '$\\sigma(z) = \\frac{1}{1 + e^{-z}}$' },
+            { name: 'Probability from logit', formula: '$p = \\frac{1}{1 + e^{-\\theta^T x}} = \\sigma(\\theta^T x)$' },
+            { name: 'Hypothesis', formula: '$h_\\theta(x) = \\sigma(\\theta^T x) = \\frac{1}{1 + e^{-\\theta^T x}}$' },
+            { name: 'Probability of class 1', formula: '$h_\\theta(x) = P(y = 1 \\mid x; \\theta)$' },
+            { name: 'Probability of class 0', formula: '$P(y = 0 \\mid x; \\theta) = 1 - h_\\theta(x)$' },
+            { name: 'Sigmoid at 0', formula: '$\\sigma(0) = 0.5$' },
+            { name: 'Sigmoid limits', formula: '$\\sigma(z) \\to 1$ as $z \\to \\infty$; $\\sigma(z) \\to 0$ as $z \\to -\\infty$' },
+            { name: 'Predict class 1', formula: '$\\hat{y} = 1$ when $h_\\theta(x) \\geq 0.5 \\iff \\theta^T x \\geq 0$' },
+            { name: 'Predict class 0', formula: '$\\hat{y} = 0$ when $h_\\theta(x) < 0.5 \\iff \\theta^T x < 0$' },
+            {
+              name: 'Decision boundary (threshold $\\tau$)',
+              formula: '$\\sigma(\\theta^T x) = \\tau \\implies \\theta^T x = \\ln\\left(\\frac{\\tau}{1 - \\tau}\\right)$',
+            },
+          ],
+        },
+        {
+          label: 'Logistic Cost',
+          formulas: [
+            {
+              name: 'Bernoulli probability',
+              formula: '$P(y \\mid x; \\theta) = \\left(h_\\theta(x)\\right)^{y}\\left(1 - h_\\theta(x)\\right)^{1 - y}$',
+            },
+            {
+              name: 'Likelihood',
+              formula: '$L(\\theta) = \\prod_{i=1}^{m}\\left(h_\\theta(x^{(i)})\\right)^{y^{(i)}}\\left(1 - h_\\theta(x^{(i)})\\right)^{1 - y^{(i)}}$',
+            },
+            {
+              name: 'Log-likelihood',
+              formula: '$\\ln L(\\theta) = \\sum_{i=1}^{m}\\left[y^{(i)}\\ln h_\\theta(x^{(i)}) + (1 - y^{(i)})\\ln\\left(1 - h_\\theta(x^{(i)})\\right)\\right]$',
+            },
+            {
+              name: 'Binary cross-entropy (log loss)',
+              formula: '$J(\\theta) = -\\frac{1}{m}\\sum_{i=1}^{m}\\left[y^{(i)}\\ln h_\\theta(x^{(i)}) + (1 - y^{(i)})\\ln\\left(1 - h_\\theta(x^{(i)})\\right)\\right]$',
+            },
+            {
+              name: 'Weighted binary cross-entropy',
+              formula: '$J(\\theta) = -\\frac{1}{m}\\sum_{i=1}^{m}\\left[w_1 y^{(i)}\\ln h_\\theta(x^{(i)}) + w_0 (1 - y^{(i)})\\ln\\left(1 - h_\\theta(x^{(i)})\\right)\\right]$',
+              note: '$w_1 > w_0$ favors Recall; $w_0 > w_1$ favors Precision',
+            },
+          ],
+        },
+        {
+          label: 'Evaluation Metrics',
+          formulas: [
+            { name: 'True Positive (TP)', formula: '$y = 1,\\ \\hat{y} = 1$' },
+            { name: 'False Positive (FP)', formula: '$y = 0,\\ \\hat{y} = 1$' },
+            { name: 'False Negative (FN)', formula: '$y = 1,\\ \\hat{y} = 0$' },
+            { name: 'True Negative (TN)', formula: '$y = 0,\\ \\hat{y} = 0$' },
+            { name: 'Accuracy', formula: '$\\frac{TP + TN}{TP + TN + FP + FN}$' },
+            { name: 'Precision', formula: '$\\frac{TP}{TP + FP}$', note: 'Penalizes false positives' },
+            { name: 'Recall', formula: '$\\frac{TP}{TP + FN}$', note: 'Penalizes false negatives' },
+            {
+              name: 'F1 score (harmonic mean)',
+              formula: '$F_1 = 2 \\cdot \\frac{\\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}} = \\frac{2TP}{2TP + FP + FN}$',
+            },
+            { name: 'Lower threshold $\\tau$', formula: 'Recall increases, Precision decreases' },
+            { name: 'Raise threshold $\\tau$', formula: 'Precision increases, Recall decreases' },
+          ],
+        },
+      ],
+    },
+  ],
 };
 
 export const getReferenceSheets = (subject?: string): ReferenceSheet[] =>
