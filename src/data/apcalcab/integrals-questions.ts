@@ -671,8 +671,8 @@ export const integralsABQuestions: Question[] = [
   {
     id: "integrals-96",
     type: "free-response",
-    question: "What is the $\\int \\sec xdx$?",
-    correctAnswer: "$\\ln |\\sec x + \\tan x|$",
+    question: "What is the $\\int \\sec x dx$?",
+    correctAnswer: "$\\ln |\\sec x + \\tan x| + C$",
   },
   {
     id: "integrals-97",
