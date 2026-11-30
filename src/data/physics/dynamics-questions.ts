@@ -344,6 +344,7 @@ export const dynamicsQuestions: Question[] = [
     id: "dynamics-55",
     type: "free-response",
     question: "What is the check to see if the box on the incline plane will move and in what direction?",
-    correctAnswer: "Do $m_{\\text{box on incline plane}}g\\sin(\\theta) - m_{\\text{box on pulley}}g$, if that number’s magnitude is greater than the static frictional force, then it will move and the sign tells us where the kinetic force is applied, negative means kinetic down so box moves up, positive means kinetic up so box moves down.",
+    correctAnswer: 'Compute $F_{net} = m_{incline}\\, g \\sin(\\theta) - m_{pulley}\\, g$ and compare $|F_{net}|$ to $f_{s,max} = \\mu_s\\, m_{incline}\\, g \\cos(\\theta)$. If $|F_{net}| > f_{s,max}$ the box moves. If $F_{net} > 0$ it moves down the incline, and if $F_{net} < 0$ it moves up the incline.',
+    explanation: 'Take down the incline as positive.\n1. Net driving force (no friction): $F_{net} = m_{incline}\\, g \\sin(\\theta) - m_{pulley}\\, g$\n2. Max static friction: $f_{s,max} = \\mu_s\\, m_{incline}\\, g \\cos(\\theta)$\n3. If $|F_{net}| \\leq f_{s,max}$ the box does not move. If $|F_{net}| > f_{s,max}$ the box moves.\n4. Direction: $F_{net} > 0$ means the box moves down the incline (kinetic friction points up). $F_{net} < 0$ means the box moves up the incline (kinetic friction points down).',
   },
 ];
