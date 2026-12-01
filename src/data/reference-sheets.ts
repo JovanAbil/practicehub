@@ -475,7 +475,7 @@ export const referenceSheets: Record<string, ReferenceSheet[]> = {
       ],
     },
   ],
-  ml: [
+  machinelearning: [
     {
       id: 'ml-equations',
       title: 'Equations',
