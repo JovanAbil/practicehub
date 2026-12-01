@@ -17,6 +17,17 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    date: 'Nov 30th, 2026',
+    title: 'Small Features',
+    items: [
+      'Added Reference Sheets for Machine Learning',
+      'Updated Machine Learning Unit 1',
+      'Fixed some bugs in AP Calc AB/BC, added more questions to Units 6 for both Calc\'s',
+      'Add Unit 4 for AP Chem',
+      'Selection Unit for AP CSA coming soon!',
+    ],
+  },
+  {
     date: 'Nov 5th, 2026',
     title: 'Small Features',
     items: [
