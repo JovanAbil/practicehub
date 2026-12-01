@@ -121,7 +121,8 @@ export const getReferenceSheets = (subject?: string): ReferenceSheet[] =>
 ```
 
 > Adding a new unit tab = add another `{ label, formulas }` object to
-> `tabs`. Adding a sheet to another course = add a new key.
+> `tabs`. Adding a sheet to another course = add a new key. See **Step 7**
+> for exact insertion instructions, complete examples, and troubleshooting.
 
 ---
 
@@ -678,6 +679,291 @@ Periodic Table panel (if open)
 Equations panel (if open)
 Bottom ad (owned by Quiz.tsx)
 ```
+
+---
+
+## Step 7 — Add reference sheets for a new subject, step by step
+
+Use this section **after completing Steps 1–6** on your main website.
+You do not repeat the quiz or parts setup for every subject: those screens
+already ask the same data file which sheets belong to their current subject.
+For an existing subject, adding ordinary formula sheets requires editing
+**only `src/data/reference-sheets.ts`**.
+
+Line numbers below refer to the file created in Step 1 and will move as you
+add content. Use the named code anchors to find the exact insertion point.
+
+### 7a. Find the exact subject key first
+
+Open **`src/data/category-courses.ts`**, find the course, and read its
+`subject:` field — **not** its display `name` or its unit `id`.
+
+Examples already configured in this project:
+
+| Course | Subject key | Approximate line in `category-courses.ts` |
+|--------|-------------|-------------------------------------------|
+| AP Precalculus | `precalc` | 34 |
+| Math 1 | `math1` | 54 |
+| Biology | `biology` | 75 |
+| Chemistry | `chemistry` | 90 |
+
+For example, AP Precalculus is configured with:
+
+```ts
+subject: 'precalc',
+```
+
+Therefore the reference data key must be `precalc`, not `AP Precalculus`
+or `ap-precalculus`. You can also confirm it by starting a quiz for that
+course and checking the `:subject` segment of `/quiz/:subject/...`.
+On GitHub Pages, the `/practicehub/` prefix is **not** part of the subject key.
+
+If you are creating an entirely new course, register that course and its
+question data using the existing content-registration guide first; adding
+a reference-data key alone does not create a course or question bank.
+
+### 7b. Find where to insert the new subject
+
+Open **`src/data/reference-sheets.ts`**. Find this declaration near line 31:
+
+```ts
+export const referenceSheets: Record<string, ReferenceSheet[]> = {
+```
+
+Then find the end of the existing `chemistry` entry, near lines 70–75:
+
+```ts
+  ],
+};
+
+export const getReferenceSheets = (subject?: string): ReferenceSheet[] =>
+  (subject && referenceSheets[subject]) || [];
+```
+
+The `],` closes Chemistry's list of sheets. The `};` closes the entire
+subject map. Insert new subjects **between that `],` and `};`**. Do not
+put them inside Chemistry's `tabs`, or below `getReferenceSheets`.
+
+### 7c. Copy-paste a complete example for AP Precalculus
+
+At the end of the map identified in 7b, replace this:
+
+```ts
+  ],
+};
+```
+
+with this (preserve all Chemistry content above it):
+
+```ts
+  ],
+  precalc: [
+    {
+      id: 'precalc-formulas',
+      title: 'Formula Sheet',
+      kind: 'formulas',
+      tabs: [
+        {
+          label: 'Trigonometry',
+          formulas: [
+            { name: 'Pythagorean identity', formula: '$\\sin^2\\theta + \\cos^2\\theta = 1$' },
+            { name: 'Tangent', formula: '$\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta}$', note: 'Requires cos θ ≠ 0.' },
+            { name: 'Sine addition', formula: '$\\sin(a+b) = \\sin a\\cos b + \\cos a\\sin b$' },
+          ],
+        },
+        {
+          label: 'Logarithms',
+          formulas: [
+            { name: 'Product rule', formula: '$\\log_b(xy) = \\log_b x + \\log_b y$' },
+            { name: 'Power rule', formula: '$\\log_b(x^r) = r\\log_b x$' },
+            { name: 'Change of base', formula: '$\\log_b x = \\dfrac{\\ln x}{\\ln b}$', note: 'For these rules: positive arguments, b > 0, and b ≠ 1.' },
+          ],
+        },
+      ],
+    },
+  ],
+};
+```
+
+This creates **one square reference button** labeled Formula Sheet for
+Precalculus, with two tabs inside its dropdown. It leaves Chemistry intact.
+If you already have other subjects, insert only the `precalc: [...]` entry
+before the map's final `};`; do not delete the other entries.
+If `precalc` already exists in this map, edit that existing entry instead
+of adding a second `precalc` key.
+
+### 7d. Understand which fields to change for your own subject
+
+| Field | What to enter |
+|-------|---------------|
+| `precalc` | Replace with the exact `subject` key from 7a. |
+| `id` | A unique sheet identifier, such as `biology-genetics`. Keep it stable and use a different ID for every sheet in the map. |
+| `title` | The visible label next to the square reference button. |
+| `kind` | Use `'formulas'` for the existing tabbed formula renderer. |
+| `tabs` | One object per unit tab; this does not automatically link to course unit IDs. |
+| `label` | The visible name of that unit tab. |
+| `formulas` | The entries displayed when that tab is selected. |
+| `name` | A short label for one formula or reference entry. |
+| `formula` | Its content, rendered by `MathText`; wrap math explicitly. Plain text also works. |
+| `note` | Optional explanation under the entry. Omit it if unnecessary. |
+
+These sheets are **subject-wide**: all quizzes using that subject receive
+the same list, regardless of which unit is being practiced. The tabs let
+students choose a unit's reference material; they do not filter themselves
+based on the current question.
+
+### 7e. Add a second subject — Biology example
+
+Inside the same map, after `precalc: [...]` and before the final `};`, add:
+
+```ts
+  biology: [
+    {
+      id: 'biology-genetics',
+      title: 'Genetics Reference',
+      kind: 'formulas',
+      tabs: [
+        {
+          label: 'Population Genetics',
+          formulas: [
+            { name: 'Allele frequencies', formula: '$p + q = 1$' },
+            { name: 'Genotype frequencies', formula: '$p^2 + 2pq + q^2 = 1$', note: 'For a two-allele locus in Hardy–Weinberg equilibrium.' },
+            { name: 'Frequency labels', formula: '$p^2$: AA; $2pq$: Aa; $q^2$: aa.' },
+          ],
+        },
+      ],
+    },
+  ],
+```
+
+Keep the comma after each subject's closing `]`. Do not add another
+`export const referenceSheets` declaration. Save the file; no new imports
+are needed in `Quiz.tsx` or `PartsQuestionView.tsx`.
+
+### 7f. Add another tab versus another button
+
+**Another unit tab, same button:** add a new `{ label, formulas }` object
+inside the existing sheet's `tabs: [...]` array, after the previous tab's
+closing `},`. For example:
+
+```ts
+        {
+          label: 'Sequences',
+          formulas: [
+            { name: 'Arithmetic sequence', formula: '$a_n = a_1 + (n-1)d$' },
+            { name: 'Geometric sequence', formula: '$a_n = a_1 r^{n-1}$' },
+          ],
+        },
+```
+
+**Another button, independent dropdown:** add another sheet object to
+the subject's outer array, after the first sheet's closing `},` and
+before the subject's closing `],`. For example, inside `precalc: [...]`:
+
+```ts
+    {
+      id: 'precalc-coordinate-reference',
+      title: 'Coordinate Geometry',
+      kind: 'formulas',
+      tabs: [
+        {
+          label: 'Coordinates',
+          formulas: [
+            { name: 'Distance', formula: '$d = \\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}$' },
+            { name: 'Midpoint', formula: '$M = \\left(\\dfrac{x_1+x_2}{2}, \\dfrac{y_1+y_2}{2}\\right)$' },
+          ],
+        },
+      ],
+    },
+```
+
+The order of sheet objects determines the button order. Both dropdowns
+can stay open independently. Ordinary questions use one button row per
+sheet; parts questions use **one shared wrapping row below all parts**,
+with all open panels stacked underneath. Do not insert buttons into
+`question.parts.map(...)` when adding new subjects.
+
+### 7g. Reuse the periodic table in another subject
+
+The periodic table is already built. To show it in another subject, add
+this object to that subject's outer sheet array:
+
+```ts
+    { id: 'biology-periodic', title: 'Periodic Table', kind: 'periodic-table' },
+```
+
+Use an ID belonging to the destination subject; do not reuse
+`chem-periodic`. No periodic-table data or component needs copying.
+For shared formula content, you may similarly put a typed constant above
+`referenceSheets` and use it in more than one subject, giving each sheet
+its own ID. That is optional; the examples above work without a refactor.
+
+### 7h. Format formulas correctly
+
+- In a TypeScript string, write **two backslashes** for each LaTeX command:
+  `formula: '$\\sqrt{x}$'`, not `formula: '$\sqrt{x}$'`.
+- Keep the `$...$` delimiters around math. Plain `x^2` is not automatically
+  converted to professional math formatting.
+- Chemistry must use explicit wrapping too: `formula: '$\\ce{H2O}$'`.
+- The Step 3 renderer currently enables chemistry only when
+  `subject === 'chemistry'`. If your new subject uses `\ce{...}`, open
+  **`src/components/reference/FormulaTabs.tsx`** and find the `MathText`
+  line inside `current.formulas.map(...)` (around line 47).
+
+For example, to support Chemistry **and Biology**, replace:
+
+```tsx
+<MathText enableChemistry={subject === 'chemistry'}>{f.formula}</MathText>
+```
+
+with:
+
+```tsx
+<MathText enableChemistry={subject === 'chemistry' || subject === 'biology'}>{f.formula}</MathText>
+```
+
+Add other actual subject keys to that condition only when their sheets
+need chemistry rendering. The Biology example in 7e contains no chemistry
+commands, so it does **not** require this change.
+
+Only `'formulas'` and `'periodic-table'` are supported by the current guide.
+Do not enter `kind: 'image'`, `'pdf'`, or `'table'` and expect it to work:
+those would require extending the `ReferenceSheet` type and both layouts
+in `ReferenceSheets.tsx` with an appropriate renderer. Ordinary new
+formula sheets do not need that work.
+
+### 7i. Verify the new subject and troubleshoot
+
+1. Save `reference-sheets.ts`, then start a normal quiz from the course
+   page for the subject you added.
+2. Confirm its reference button appears below Submit/Skip and above the ad.
+3. Open its dropdown, switch every tab, and check the formulas render.
+4. Submit an answer: the reference controls should remain below Next/Mark.
+5. If that subject has a parts question, open it: confirm **one** wrapping
+   reference row below the last part and below Move On when it appears.
+   If it has no parts questions, this check is not applicable.
+6. Open both sheets when you added two: neither should close the other.
+7. Return to Chemistry: its original sheets should still be present.
+8. Open an unconfigured subject: it should still show no reference buttons.
+
+| Problem | What to check |
+|---------|---------------|
+| No button in the new subject | Match the map key to the quiz's actual `subject`; confirm Steps 1–6 are installed. |
+| Button appears only for ordinary questions | Complete Step 6; do not repeat Step 5 inside each part. |
+| Syntax error after pasting | Check commas, matching `[]` / `{}`, and that the subject entry sits inside the map before its final `};`. |
+| Formula shows plain text or broken commands | Check `$...$` wrapping and doubled backslashes in the TypeScript source. |
+| `\ce{...}` does not render | Apply the exact `FormulaTabs.tsx` change in 7h for that subject. |
+| Two controls affect the wrong sheet | Give each sheet a unique `id`; remove duplicate subject keys. |
+| A sheet appears in every unit | Expected: the current lookup is subject-wide, not question- or unit-specific. |
+
+**Storage:** no new keys, cookies, uploads, or backend setup. Reference
+content is part of the website's source and becomes public when you deploy
+the updated site. Existing quiz progress saving is unchanged.
+
+**Rollback for one subject only:** delete the subject's entry from
+`referenceSheets` (or just the sheet object you added). Keep the shared
+components and other subjects' entries. If you changed chemistry support
+in 7h, undo that condition change only if no remaining sheet needs it.
 
 ---
 
