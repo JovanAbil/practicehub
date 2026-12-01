@@ -18,7 +18,7 @@
  */
 
 export const SITE_STATS = {
-  totalVisitors: 1239,
-  totalPageviews: 15418,
-  lastUpdated: "November 1st, 2026",
+  totalVisitors: 1292,
+  totalPageviews: 17080,
+  lastUpdated: "November 28th, 2026",
 };
