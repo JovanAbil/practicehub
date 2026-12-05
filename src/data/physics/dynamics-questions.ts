@@ -307,7 +307,7 @@ export const dynamicsQuestions: Question[] = [
     id: "dynamics-49",
     type: "free-response",
     question: "What equation should you use for pulley problems that accelerate upward?",
-    correctAnswer: "$m_{\\text{block that moves down}a_{y}} = T\\text{(tension)}-m_{\\text{block that moves down}g}$",
+    correctAnswer: "$m_{\\text{(block that moves down)}}a_{y} = T\\text{(tension)}-m_{\\text{(block that moves down)}}g$",
   },
   {
     id: "dynamics-50",
