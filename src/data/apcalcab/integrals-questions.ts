@@ -701,4 +701,30 @@ export const integralsABQuestions: Question[] = [
     correctAnswer: "$\\lim_{n \\to \\infty}\\sum_{k=1}^{n}(\\frac{b-a}{n}) \\times f(a + \\frac{b-a}{n}(k-\\frac{1}{2}))$ where $n$ represents the # of subintervals there are on the interval $[a, b]$ and $k$ represents the $k$th subinterval.",
     explanation: "",
   },
+  {
+    id: "integrals-101",
+    type: "free-response",
+    question: "If $f$ is a continuous function and $F’(x) = f(x)$ for all real numbers $x$, then $\\int_{1}^{3} f(2x) dx =$ (Answer in terms of F(x))",
+    correctAnswer: "$\\frac{1}{2}F(6) - \\frac{1}{2}F(2)$",
+    explanation: "When doing u-sub with 2x, it makes du/dx = 2, so $\\frac{1}{2}du = dx$ and then when you do the integral it applies the $\\frac{1}{2}$ ",
+  },
+  {
+    id: "integrals-102",
+    type: "free-response",
+    question: "If $\\int_{0}^{k} \\frac{x}{x^{2}+4} dx = \\frac{1}{2}\\ln(4)$, where $k > 0$, then $k = $",
+    correctAnswer: "$\\sqrt{12}$",
+    explanation: "1. Set $u = x^{2}+4$\n2. $du/dx = 2x$\n3. Cancels out and leaves you with $\\frac{1}{2}\\int_{4}^{k^{2}+4} \\frac{1}{u}$\n4. Integrate and apply bounds: $\\frac{1}{2}(\\ln(k^{2}+4)-\\ln(4)) = \\frac{1}{2}\\ln(4)$\n5. Use logarithm rules and solve $\\ln(\\frac{k^{2}+4}{4}) = \\ln(4)$\n6. Should get $\\sqrt{12}$ ",
+  },
+  {
+    id: "integrals-103",
+    type: "free-response",
+    question: "A function $f(t)$ gives the rate of evaporation of water, in liters per hour, from a pond, where $t$ is measured in hours since 12. What does $\\int_{4}^{10} f(t) dt$ mean?",
+    correctAnswer: "The total volume of water, in liters, that evaporated from the pond between 4 pm and 10pm",
+  },
+  {
+    id: "integrals-104",
+    type: "free-response",
+    question: "What is the meaning of an integral in context? [AP FRQ Format]",
+    correctAnswer: "The total [unit] [verb being done] between [lower bound] to [upper bound] [unit] for the function [function] which is [# accumulated]",
+  },
 ];
