@@ -256,4 +256,29 @@ export const differentialABQuestions: Question[] = [
     explanation: "1. Use $y = Ce^{kt}$\n2. $2y_{0} = y_{0}e^{7k}$ because it is doubling and the initial times 2 will be the same as it doubling for every 7 years\n3. Solve and plug in for $k$",
     calculator: true,
   },
+  {
+    id: "differential-1",
+    type: "free-response",
+    question: "What does vertical lines in a row mean in slope fields? ",
+    correctAnswer: "$y$ is in the denominator",
+  },
+  {
+    id: "differential-2",
+    type: "parts",
+    question: "Consider the differential equation $\\frac{dy}{dx} = 3y+3$\n",
+    parts: [{"label":"a","type":"free-response","question":"Find the particular solution given $y(0) = 2$","correctAnswer":"$y = 3e^{3x} - 1$"},{"label":"b","type":"free-response","question":"Is $y = 2e^{3x} - 1$ a solution to the differential equation?","correctAnswer":"Yes","explanation":"Plug in $y$ into $3y + 3$ which means that $\\frac{dy}{dx} = 3(2e^{3x}-1)+3$ and then derive $2e^{3x} - 1$ to get $6e^{3x}$ and if you simplify $3(2e^{3x-1})+3$ you get the same answer so it is a solution."}],
+  },
+  {
+    id: "differential-3",
+    type: "free-response",
+    question: "What does it mean when a solution to the differential equation is a value (not a function)?",
+    correctAnswer: "When the differential equation $y = c$ where when $y = c$ it has a horizontal row of slopes that have a slope of 0.",
+  },
+  {
+    id: "differential-4",
+    type: "free-response",
+    question: "The rate of change of the number of bacteria in a culture is proportional to the number of bacteria present. At time $t = 0$ hours there are 100 bacteria, and at time $t = 2$ hours there are 300 bacteria. How many bacteria are present at $t = 4$ hours?",
+    correctAnswer: "900",
+    explanation: "1. $\\frac{dy}{dx} = ky$\n2. Integrate it to get $y = Ce^{kx}$\n3. Set $y = 100$ because $t = 0$ and solve for $C$\n4. Set $y = 300$ and solve for $k$\n5. Plug in $t = 4$ and solve with the values to get 900",
+  },
 ];
