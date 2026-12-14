@@ -398,4 +398,35 @@ export const differentialQuestions: Question[] = [
     correctAnswer: "900",
     explanation: "1. $\\frac{dy}{dx} = ky$\n2. Integrate it to get $y = Ce^{kx}$\n3. Set $y = 100$ because $t = 0$ and solve for $C$\n4. Set $y = 300$ and solve for $k$\n5. Plug in $t = 4$ and solve with the values to get 900",
   },
+  {
+    id: "differential-56",
+    type: "free-response",
+    question: "Is $L$ in a logistic function a horizontal asymptote?",
+    correctAnswer: "Yes.",
+  },
+  {
+    id: "differential-57",
+    type: "free-response",
+    question: "What happens at $\\frac{L}{2}$?",
+    correctAnswer: "The point of inflection.",
+  },
+  {
+    id: "differential-58",
+    type: "free-response",
+    question: "What is the general solution to a logistic differential equation?",
+    correctAnswer: "$\\frac{L}{1+Ce^{-kt}}$",
+  },
+  {
+    id: "differential-59",
+    type: "free-response",
+    question: "If C, in a logistic equation, is less than 1 but greater than 0, is it possible that the inflection point is within $t \\geq 0$?",
+    correctAnswer: "No",
+    explanation: "The natural log of any decimal is negative and since negative $t$ values are below $t = 0$, it isn’t allowed.",
+  },
+  {
+    id: "differential-60",
+    type: "parts",
+    question: "Answer the following about the general solution for a logistic function.",
+    parts: [{"label":"a","type":"free-response","question":"In a logistic equation, assuming $C$ is $> 0$, when $t > 0$ it won’t have a point of inflection, but does it has an inflection point elsewhere? If so, where?","correctAnswer":"Yes, whenever $0 < C \\leq 1$, the curve still has an inflection point and it won’t be for $t > 0$"},{"label":"b","type":"free-response","question":"What if $C > 1$?","correctAnswer":"Then it would have an inflection point when $t > 0$."},{"label":"c","type":"free-response","question":"What if $C < 0$","correctAnswer":"Then it wouldn't have an inflection point at all and would have asymptotes."}],
+  },
 ];
