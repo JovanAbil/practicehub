@@ -216,6 +216,7 @@ export const socialSchoolCourses: Record<string, CourseEntry[]> = {
       units: [
         { id: 'antebellum', name: 'Antebellum' },
         { id: 'civilwar', name: 'Civil War' },
+        { id: 'reconstruction', name: 'Reconstruction' },
       ],
       hasChallenge: true,
     },
