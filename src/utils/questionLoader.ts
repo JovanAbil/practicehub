@@ -49,7 +49,7 @@ import { basicsQuestions } from '@/data/apchem/basics-questions';
 import { atomic1Questions } from '@/data/apchem/atomic-questions';
 import { thermochemQuestions } from '@/data/apchem/thermochem-questions';
 import { compounds1Questions } from '@/data/apchem/compounds-questions';
-//import { kineticsQuestions } from '@/data/apchem/kinetics-questions';
+import { kineticsQuestions } from '@/data/apchem/kinetics-questions';
 //import { equilibriumQuestions } from '@/data/apchem/equilibrium-questions';
 //import { acidsbasesQuestions } from '@/data/apchem/acidsbases-questions';
 //import { thermodynamicsQuestions } from '@/data/apchem/thermodynamics-questions';
@@ -57,7 +57,7 @@ import { compounds1Questions } from '@/data/apchem/compounds-questions';
 // Physics
 import { kinematicsQuestions } from '@/data/physics/kinematics-questions';
 import { dynamicsQuestions } from '@/data/physics/dynamics-questions';
-//import { energyQuestions } from '@/data/physics/energy-questions';
+import { energyQuestions } from '@/data/physics/energy-questions';
 //import { momentumQuestions } from '@/data/physics/momentum-questions';
 //import { electrostaticsQuestions } from '@/data/physics/electrostatics-questions';
 //import { circuitsQuestions } from '@/data/physics/circuits-questions';
@@ -86,6 +86,7 @@ import { acidbasesQuestions } from '@/data/chemistry/acidbases-questions';
 // US History
 import { antebellumQuestions } from '@/data/ushistory/antebellum-questions';
 import { civilwarQuestions } from '@/data/ushistory/civilwar-questions';
+import { reconstructionQuestions } from '@/data/ushistory/reconstruction-questions';
 
 
 // World History
@@ -110,7 +111,7 @@ import { computingQuestions } from '@/data/apcsp/computing-questions';
 
 // AP CSA
 import { objectsQuestions } from '@/data/apcsa/objects-questions';
-//import { selectionQuestions } from '@/data/apcsa/selection-questions';
+import { selectionQuestions } from '@/data/apcsa/selection-questions';
 //import { classQuestions } from '@/data/apcsa/class-questions';
 //import { dataQuestions } from '@/data/apcsa/data-questions';
 
@@ -174,7 +175,7 @@ const questionMap: Record<string, Question[]> = {
   'apchem-atomic': atomic1Questions,
   'apchem-thermochem': thermochemQuestions,
   'apchem-compounds': compounds1Questions,
-  //'apchem-kinetics': kineticsQuestions,
+  'apchem-kinetics': kineticsQuestions,
   //'apchem-equilibrium': equilibriumQuestions,
   //'apchem-acidsbases': acidsbasesQuestions,
   //'apchem-thermodynamics': thermodynamicsQuestions,
@@ -182,7 +183,7 @@ const questionMap: Record<string, Question[]> = {
   //physics
   'physics-kinematics': kinematicsQuestions,
   'physics-dynamics': dynamicsQuestions,
-  //'physics-energy': energyQuestions,
+  'physics-energy': energyQuestions,
   //'physics-momentum': momentumQuestions,
   //'physics-electrostatics': electrostaticsQuestions,
   //'physics-circuits': circuitsQuestions,
@@ -211,6 +212,7 @@ const questionMap: Record<string, Question[]> = {
   //ushistory
   'ushistory-antebellum': antebellumQuestions,
   'ushistory-civilwar': civilwarQuestions,
+  'ushistory-reconstruction': reconstructionQuestions,
   
   //worldhistory
   'world-history-religions': religionsQuestions,
@@ -234,7 +236,7 @@ const questionMap: Record<string, Question[]> = {
 
   //apcsa
   'apcsa-objects': objectsQuestions,
-  //'apcsa-selection': selectionQuestions,
+  'apcsa-selection': selectionQuestions,
   //'apcsa-class': classQuestions,
   //'apcsa-data': dataQuestions,
 
@@ -302,7 +304,7 @@ const subjectUnits: Record<string, { id: string; name: string }[]> = {
       { id: 'atomic', name: 'Atomic Structure and Properties' },
       { id: 'thermochem', name: 'Thermochemistry' },
       { id: 'compounds', name: 'Compounds, Bonding, and Mixtures' },
-      //{ id: 'kinetics', name: 'Kinetics' },
+      { id: 'kinetics', name: 'Kinetics' },
       //{ id: 'equilibrium', name: 'Equilibrium' },
       //{ id: 'acidsbases', name: 'Acids and Bases' },
       //{ id: 'thermodynamics', name: 'Thermodynamics and Electrochemistry' },
@@ -310,7 +312,7 @@ const subjectUnits: Record<string, { id: string; name: string }[]> = {
   physics: [
       { id: 'kinematics', name: 'Kinematics' },
       { id: 'dynamics', name: 'Dynamics' },
-  //    { id: 'energy', name: 'Energy' },
+      { id: 'energy', name: 'Energy' },
   //    { id: 'momentum', name: 'Momentum' },
   //    { id: 'electrostatics', name: 'Electrostatics' },
   //    { id: 'circuits', name: 'Electric Circuits' },
@@ -355,7 +357,7 @@ const subjectUnits: Record<string, { id: string; name: string }[]> = {
   ],
   apcsa: [
     { id: 'objects', name: 'Using Objects and Methods' },
-    //{ id: 'selection', name: 'Selection and Iteration' },
+    { id: 'selection', name: 'Selection and Iteration' },
     //{ id: 'class', name: 'Class Creation' },
     //{ id: 'data', name: 'Data Collection' },
   ],
@@ -372,7 +374,7 @@ const subjectUnits: Record<string, { id: string; name: string }[]> = {
   ushistory: [
     {id: 'antebellum', name: 'Antebellum'},
     {id: 'civilwar', name: 'Civil War'},
-
+    {id: 'reconstruction', name: 'Reconstruction'},
   ],
   drivers: [
     { id: 'drivers1', name: 'Unit 1' }, 
