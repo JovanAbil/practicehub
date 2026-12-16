@@ -265,7 +265,7 @@ export const kineticsQuestions: Question[] = [
   {
     id: "kinetics-42",
     type: "parts",
-    question: "2 NO$_{2}$(g) $\\to$ ? (slow)\nNO$_{3}$(g) + CO(g) $\\to$ NO$_{2}$(g) + CO$_{2}$(g) (fast)\nOverall: NO$_{2}$(g) + CO(g) $\\to$ NO(g) + CO$_{2}$(g) \n$\\DeltaH^{\\circ}_{rxn} = -226 kJ/mol$\nA student proposed a two-step reaction mechanism for the reaction shown above. Unfortunately, the last half of the first step is unreadable.",
+    question: "2 NO$_{2}$(g) $\\to$ ? (slow)\nNO$_{3}$(g) + CO(g) $\\to$ NO$_{2}$(g) + CO$_{2}$(g) (fast)\nOverall: NO$_{2}$(g) + CO(g) $\\to$ NO(g) + CO$_{2}$(g) \n$\\Delta H^{\\circ}_{rxn} = -226 kJ/mol$\nA student proposed a two-step reaction mechanism for the reaction shown above. Unfortunately, the last half of the first step is unreadable.",
     parts: [{"label":"a","type":"free-response","question":"Determine the products of the first elementary step.","correctAnswer":"NO$_{3}$(g) + NO(g)"},{"label":"b","type":"free-response","question":"What a rate law that would be consistent with the proposed mechanism.","correctAnswer":"Rate = $k[$NO$_{2}]^{2}$"},{"label":"c","type":"free-response","question":"Identify the role of NO$_{3}$(g) in the reaction mechanism. Justify your answer [AP FRQ Format]","correctAnswer":"It is an intermediate because an intermediate is [definition of intermediate] and since NO$_{3}$(g) is created and destroyed within the steps, it is an intermediate."},{"label":"d","type":"free-response","question":"If you were creating a potential energy diagram, would it be endothermic or exothermic?","correctAnswer":"Exothermic"}],
   },
   {
