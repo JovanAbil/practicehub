@@ -117,7 +117,7 @@ export const selectionQuestions: Question[] = [
     id: "selection-19",
     type: "free-response",
     question: "What does string.charAt(index) do?",
-    correctAnswer: "Gives the character at that index as an integer.",
+    correctAnswer: "Gives the character at that index (index must be an integer) as an string.",
   },
   {
     id: "selection-20",
