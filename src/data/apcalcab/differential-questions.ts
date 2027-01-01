@@ -281,4 +281,10 @@ export const differentialABQuestions: Question[] = [
     correctAnswer: "900",
     explanation: "1. $\\frac{dy}{dx} = ky$\n2. Integrate it to get $y = Ce^{kx}$\n3. Set $y = 100$ because $t = 0$ and solve for $C$\n4. Set $y = 300$ and solve for $k$\n5. Plug in $t = 4$ and solve with the values to get 900",
   },
+  {
+    id: "differential-40",
+    type: "free-response",
+    question: "What is the format/not simplified answer for antiderivation with a specific solution such that it is ? (hint: don’t integrate yet, just show the format)",
+    correctAnswer: "$y = b + \\int_{a}^{x} f(t) dt$",
+  },
 ];
