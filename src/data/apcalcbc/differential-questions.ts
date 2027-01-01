@@ -429,4 +429,28 @@ export const differentialQuestions: Question[] = [
     question: "Answer the following about the general solution for a logistic function.",
     parts: [{"label":"a","type":"free-response","question":"In a logistic equation, assuming $C$ is $> 0$, when $t > 0$ it won’t have a point of inflection, but does it has an inflection point elsewhere? If so, where?","correctAnswer":"Yes, whenever $0 < C \\leq 1$, the curve still has an inflection point and it won’t be for $t > 0$"},{"label":"b","type":"free-response","question":"What if $C > 1$?","correctAnswer":"Then it would have an inflection point when $t > 0$."},{"label":"c","type":"free-response","question":"What if $C < 0$","correctAnswer":"Then it wouldn't have an inflection point at all and would have asymptotes."}],
   },
+  {
+    id: "differential-61",
+    type: "free-response",
+    question: "What is the format/not simplified answer for antiderivation with a specific solution such that it is ? (hint: don’t integrate yet, just show the format)",
+    correctAnswer: "$y = b + \\int_{a}^{x} f(t) dt$",
+  },
+  {
+    id: "differential-62",
+    type: "free-response",
+    question: "If the initial condition such that $(a, b)$ for a logistic function and $b$ is equal to the limiting value $L$, what does that mean for the function?",
+    correctAnswer: "It would be a straight line at $y = b$",
+  },
+  {
+    id: "differential-63",
+    type: "free-response",
+    question: "If the initial condition such that $(a, b)$ for a logistic function and $b$ is less than the limiting value $L$, what does that mean for the function?",
+    correctAnswer: "It would be a ‘regular’ logistic function",
+  },
+  {
+    id: "differential-64",
+    type: "free-response",
+    question: "If the initial condition such that $(a, b)$ for a logistic function and $b$ is greater than the limiting value $L$, what does that mean for the function?",
+    correctAnswer: "It would be asymptotic at $x = 0$.",
+  },
 ];
