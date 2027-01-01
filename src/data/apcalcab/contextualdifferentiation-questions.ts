@@ -344,4 +344,58 @@ export const contextualdifferentiationQuestions: Question[] = [
     question: "Write an equation for the line tangent to the graph of $g^{-1}$ at $x = -1$. $g(-1) = 6$, $g'(-1) = -1$, $g(2) = -1$, $g'(2) = -3$ ",
     correctAnswer: "$y - 2 = -\\frac{1}{3}(x+1)$",
   },
+  {
+    id: "contextualdifferentiation-55",
+    type: "free-response",
+    question: "What is the format for justifying that a function $f(t)$ is increasing or decreasing at $t = a$?",
+    correctAnswer: "$f(t)$ is [increasing / decreasing] at $t = a$ because $f'(a) > 0$ (or $f'(a) < 0$).",
+  },
+  {
+    id: "contextualdifferentiation-56",
+    type: "free-response",
+    question: "What is the format for justifying that a function $f(t)$ is increasing or decreasing on an interval $([a, b])$?",
+    correctAnswer: "$f(t)$ is [increasing / decreasing] on $([a, b])$ because $f'(t) > 0$ (or $f'(t) < 0$) on $(a, b)$.",
+  },
+  {
+    id: "contextualdifferentiation-57",
+    type: "free-response",
+    question: "What is the format for justifying that the rate of change of $f(t)$ is increasing or decreasing at $t = a$?",
+    correctAnswer: "The rate of change of $f(t)$ (or $f'(t)$) is [increasing / decreasing] at $t = a$ because $f''(a) > 0$ (or $f''(a) < 0$).",
+  },
+  {
+    id: "contextualdifferentiation-58",
+    type: "free-response",
+    question: "What is the format for interpreting f'(a) = b in a word problem?",
+    correctAnswer: "At time $t = a$ [time units], the [noun/quantity] is [increasing / decreasing] at a rate of $|b|$ [output units per time unit].",
+  },
+  {
+    id: "contextualdifferentiation-59",
+    type: "free-response",
+    question: "What is the format for justifying that a real-world quantity $f(t)$ is increasing or decreasing at $t = a$?",
+    correctAnswer: "At time $t = a$ [time units], the [noun/quantity] is [increasing / decreasing] because $f'(a) = b > 0$ (or $< 0$).",
+  },
+  {
+    id: "contextualdifferentiation-60",
+    type: "free-response",
+    question: "What is the format for interpreting $f''(a) = c$ in a word problem?",
+    correctAnswer: "At time $t = a$ [time units], the rate at which [noun/action is happening] is [increasing / decreasing] at a rate of $|c|$ [output units per time unit$^{2}$].",
+  },
+  {
+    id: "contextualdifferentiation-61",
+    type: "free-response",
+    question: "What is the format for justifying that a real-world rate is increasing or decreasing at $t = a$?",
+    correctAnswer: "At time $t = a$ [time units], the rate at which [noun/action is happening] is [increasing / decreasing] because $f''(a) = c > 0$ (or $< 0$)",
+  },
+  {
+    id: "contextualdifferentiation-62",
+    type: "free-response",
+    question: "What is the format for justifying if the total amount $A(t)$ is increasing or decreasing at $t = a$?",
+    correctAnswer: "At time $t = a$ [time units], the total [noun/quantity] is [increasing / decreasing] because $A'(a) = E(a) - L(a) > 0$ (or $< 0$).",
+  },
+  {
+    id: "contextualdifferentiation-63",
+    type: "free-response",
+    question: "What is the format for justifying if the rate of change of the total amount $A(t)$ is increasing or decreasing at $t = a$?",
+    correctAnswer: "At time $t = a$ [time units], the rate of change of the total [noun/quantity] is [increasing / decreasing] because $A''(a) = E'(a) - L'(a) > 0$ (or $< 0$).",
+  },
 ];
