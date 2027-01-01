@@ -149,4 +149,35 @@ export const selectionQuestions: Question[] = [
     question: "What happens when there is no toString() in the object and it is called assuming the object exists?",
     correctAnswer: "It sends the default toString method from the Object class.",
   },
+  {
+    id: "selection-25",
+    type: "free-response",
+    question: "What prints when there is no toString()?",
+    correctAnswer: "The reference to the location in memory",
+  },
+  {
+    id: "selection-26",
+    type: "free-response",
+    question: "What is the result if you divide an int by and int and do not cast?",
+    correctAnswer: "You get an unrounded int.",
+    explanation: "Truncated means unrounded",
+  },
+  {
+    id: "selection-27",
+    type: "free-response",
+    question: "This keyword will break a loop correctly only when also inside a method?",
+    correctAnswer: "Return",
+  },
+  {
+    id: "selection-28",
+    type: "free-response",
+    question: "This keyword skips to the next iteration of the loop?",
+    correctAnswer: "Continue",
+  },
+  {
+    id: "selection-29",
+    type: "free-response",
+    question: "Does $a<a$ evaluate in Java such that $a$ is any real number?",
+    correctAnswer: "Yes, it does evaluate, treated as false.",
+  },
 ];
